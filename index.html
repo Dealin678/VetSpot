@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>VetSpot</title>
+  <meta name="claude:search" content="A 3D study tool for veterinary anatomy spot tests. You rotate a placeholder scapula, tap its parts to read notes, and take quizzes on naming parts, species differences and muscle attachments. Dark 3D viewer on top, white notes or quiz panel below.">
+  <meta name="theme-color" content="#1f3a5f">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Tells the browser where to find Three.js (a copy lives in lib/three) -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./lib/three/three.module.js",
+        "three/OrbitControls": "./lib/three/OrbitControls.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header>
+    <h1>VetSpot</h1>
+    <div class="tabs">
+      <button id="tab-explore" class="tab active">Explore</button>
+      <button id="tab-quiz" class="tab">Quiz</button>
+    </div>
+  </header>
+
+  <!-- Species buttons (filled in by app.js) -->
+  <nav id="species-picker"></nav>
+
+  <!-- The 3D bone is drawn inside this box -->
+  <div id="viewer">
+    <div id="labels" class="hidden"></div>
+    <div id="viewer-note"></div>
+    <button id="toggle-labels">Show labels</button>
+    <div class="view-buttons">
+      <button data-view="lateral">Lateral</button>
+      <button data-view="medial">Medial</button>
+      <button data-view="cranial">Cranial</button>
+      <button data-view="caudal">Caudal</button>
+      <button data-view="dorsal">Dorsal</button>
+      <button data-view="ventral">Ventral</button>
+    </div>
+  </div>
+
+  <!-- Explore mode: shows info about the part you tap -->
+  <section id="explore-panel" class="panel">
+    <h2 id="part-name">Tap any part of the bone</h2>
+    <p id="part-where" class="muted">Drag to rotate. Pinch to zoom.</p>
+    <ul id="part-facts"></ul>
+  </section>
+
+  <!-- Quiz mode -->
+  <section id="quiz-panel" class="panel hidden">
+    <div class="quiz-top">
+      <select id="quiz-type">
+        <option value="mixed">Mixed questions</option>
+        <option value="find">Find the part (tap it)</option>
+        <option value="name">Name the highlighted part</option>
+        <option value="whichspecies">Which species is this bone?</option>
+        <option value="species">Species comparison</option>
+        <option value="muscles">Muscle attachments</option>
+      </select>
+      <span id="score">Score: 0 / 0</span>
+    </div>
+    <h2 id="question">Press Next to start</h2>
+    <div id="choices"></div>
+    <p id="feedback"></p>
+    <button id="next-question" class="primary">Next</button>
+  </section>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: #f4f1ea;
+  color: #222;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+}
+
+header {
+  background: #1f3a5f;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+}
+
+h1 {
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+.tabs button {
+  background: transparent;
+  color: white;
+  border: 1px solid white;
+  padding: 6px 14px;
+  border-radius: 16px;
+  font-size: 0.95rem;
+}
+
+.tabs button.active {
+  background: white;
+  color: #1f3a5f;
+}
+
+#viewer {
+  position: relative;
+  height: 50%;
+  flex-shrink: 0;
+  background: #2b2b33;
+}
+
+#viewer canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+#viewer-note {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  color: #ccc;
+  font-size: 0.75rem;
+  pointer-events: none;
+}
+
+.view-buttons {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  right: 8px;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+}
+
+.view-buttons button,
+#toggle-labels {
+  background: rgba(255, 255, 255, 0.85);
+  border: none;
+  border-radius: 6px;
+  padding: 6px 10px;
+  flex-shrink: 0;
+}
+
+#toggle-labels {
+  position: absolute;
+  top: 26px;
+  right: 8px;
+}
+
+#toggle-labels.active {
+  background: #ffa040;
+}
+
+/* Species buttons under the header */
+#species-picker {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 8px;
+  background: #16304f;
+}
+
+#species-picker button {
+  flex-shrink: 0;
+  background: transparent;
+  color: white;
+  border: 1px solid #8aa4c4;
+  border-radius: 16px;
+  padding: 6px 12px;
+  font-size: 0.9rem;
+}
+
+#species-picker button.active {
+  background: #ffa040;
+  border-color: #ffa040;
+  color: #222;
+  font-weight: bold;
+}
+
+/* Part labels floating over the 3D bone */
+#labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: rgba(20, 20, 30, 0.75);
+  color: white;
+  font-size: 10px;
+  padding: 1px 4px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.panel {
+  padding: 10px 14px 16px;
+  background: white;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.panel h2 {
+  font-size: 1.1rem;
+  margin: 4px 0 6px;
+}
+
+.muted {
+  color: #666;
+  margin: 0 0 6px;
+  font-size: 0.9rem;
+}
+
+ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+li {
+  margin-bottom: 4px;
+}
+
+.hidden {
+  display: none;
+}
+
+.quiz-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+select {
+  padding: 6px;
+  font-size: 0.9rem;
+}
+
+#choices {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 8px 0;
+}
+
+#choices button {
+  text-align: left;
+  padding: 10px;
+  border: 1px solid #bbb;
+  border-radius: 8px;
+  background: #fafafa;
+  font-size: 0.95rem;
+}
+
+#choices button.correct {
+  background: #c8f0c8;
+  border-color: #3a3;
+}
+
+#choices button.wrong {
+  background: #f6c6c6;
+  border-color: #c33;
+}
+
+#feedback {
+  min-height: 1.2em;
+  font-weight: bold;
+}
+
+button.primary {
+  background: #1f3a5f;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 1rem;
+}

@@ -1,0 +1,700 @@
+{
+  "source": "Transcribed from Yasith's 14 handwritten note photos (Dec 2026). Spelling fixed where obvious (e.g. 'subcapsular' -> 'subscapular', 'phalenges' -> 'phalanges'). Anything unclear or doubtful is listed in 'flags' at the bottom, not guessed.",
+  "thoracicLimbBones": [
+    "Scapula",
+    "Humerus",
+    "Radius",
+    "Ulna",
+    "Carpal bones",
+    "Metacarpal bones",
+    "Phalanges",
+    "Sesamoid bones"
+  ],
+  "osteologyTerms": [
+    {
+      "term": "Fossa",
+      "meaning": "Depression or hollow",
+      "example": "Subscapular fossa"
+    },
+    {
+      "term": "Spine",
+      "meaning": "Prominent bony ridge",
+      "example": "Scapular spine"
+    },
+    {
+      "term": "Tubercle",
+      "meaning": "Small rounded projection",
+      "example": "Supraglenoid tubercle"
+    },
+    {
+      "term": "Process",
+      "meaning": "Projection or extension of bone",
+      "example": "Coracoid process"
+    },
+    {
+      "term": "Border",
+      "meaning": "Edge of a bone",
+      "example": "Cranial border"
+    },
+    {
+      "term": "Angle",
+      "meaning": "Corner formed by borders",
+      "example": "Ventral angle"
+    },
+    {
+      "term": "Neck",
+      "meaning": "Constricted region connecting expanded parts",
+      "example": "Scapular neck"
+    },
+    {
+      "term": "Cavity",
+      "meaning": "Hollow or articular depression",
+      "example": "Glenoid cavity"
+    },
+    {
+      "term": "Cartilage",
+      "meaning": "Flexible connective tissue",
+      "example": "Scapular cartilage"
+    }
+  ],
+  "scapula": {
+    "generalFeatures": [
+      "A flat, approximately triangular bone",
+      "Two surfaces: medial (costal) and lateral",
+      "Three borders: cranial, caudal, dorsal",
+      "Three angles: cranial, caudal, ventral"
+    ],
+    "parts": [
+      {
+        "id": "spine",
+        "name": "Spine",
+        "surface": "lateral",
+        "group": "lateral surface",
+        "facts": [
+          "A prominent ridge on the lateral surface",
+          "Divides the lateral surface into two fossae: supraspinous and infraspinous",
+          "Begins at the dorsal border as a thick, low ridge and becomes thinner and wider towards the neck",
+          "The ridge on which trapezius and deltoideus are attached"
+        ]
+      },
+      {
+        "id": "supraspinous-fossa",
+        "name": "Supraspinous fossa",
+        "surface": "lateral",
+        "group": "lateral surface",
+        "facts": [
+          "The lateral surface cranial to the spine"
+        ]
+      },
+      {
+        "id": "infraspinous-fossa",
+        "name": "Infraspinous fossa",
+        "surface": "lateral",
+        "group": "lateral surface",
+        "facts": [
+          "Caudal to the spine; triangular, with the apex at the neck"
+        ]
+      },
+      {
+        "id": "acromion",
+        "name": "Acromion",
+        "surface": "lateral",
+        "group": "lateral surface",
+        "facts": [
+          "The distal end of the scapular spine"
+        ]
+      },
+      {
+        "id": "infraglenoid-tubercle",
+        "name": "Infraglenoid tubercle",
+        "surface": "lateral",
+        "group": "ventral angle",
+        "facts": [
+          "The roughened area on the caudal aspect of the neck",
+          "Just proximal to the ventral angle, the thick caudal border bears the infraglenoid tubercle"
+        ]
+      },
+      {
+        "id": "supraglenoid-tubercle",
+        "name": "Supraglenoid tubercle",
+        "surface": "both",
+        "group": "ventral angle",
+        "facts": [
+          "A projection near the ventral aspect of the cranial border",
+          "Eminence at the cranial part of the glenoid cavity"
+        ]
+      },
+      {
+        "id": "coracoid-process",
+        "name": "Coracoid process",
+        "surface": "medial",
+        "group": "ventral angle",
+        "facts": [
+          "The projection at the cranial aspect of the ventral angle",
+          "The supraglenoid tubercle shows a slight medial inclination, on which there is a small tubercle: the coracoid process"
+        ]
+      },
+      {
+        "id": "glenoid-cavity",
+        "name": "Glenoid cavity",
+        "surface": "ventral",
+        "group": "ventral angle",
+        "facts": [
+          "Articular surface at the ventral angle",
+          "Articulates with the head of the humerus"
+        ]
+      },
+      {
+        "id": "neck",
+        "name": "Neck",
+        "surface": "both",
+        "group": "ventral angle",
+        "facts": [
+          "Constriction near the ventral angle"
+        ]
+      },
+      {
+        "id": "scapular-cartilage",
+        "name": "Scapular cartilage",
+        "surface": "both",
+        "group": "dorsal border",
+        "facts": [
+          "A cartilaginous extension of the dorsal border"
+        ]
+      },
+      {
+        "id": "serrated-face",
+        "name": "Serrated face",
+        "surface": "medial",
+        "group": "medial (costal) surface",
+        "facts": [
+          "The dorsal aspect of the costal surface",
+          "Provides attachment for the serratus ventralis muscle"
+        ]
+      },
+      {
+        "id": "subscapular-fossa",
+        "name": "Subscapular fossa",
+        "surface": "medial",
+        "group": "medial (costal) surface",
+        "facts": [
+          "The ventral aspect of the costal surface (a depression on the ventral aspect)",
+          "Provides attachment for the subscapularis muscle"
+        ]
+      },
+      {
+        "id": "cranial-border",
+        "name": "Cranial border",
+        "surface": "both",
+        "group": "borders",
+        "facts": [
+          "On the cranial side of the scapula",
+          "Thin",
+          "Near the ventral angle the border is concave as it enters into the formation of the neck; the notch formed is the scapular notch"
+        ]
+      },
+      {
+        "id": "scapular-notch",
+        "name": "Scapular notch",
+        "surface": "both",
+        "group": "borders",
+        "facts": [
+          "The concave notch of the cranial border near the ventral angle, where it forms the neck"
+        ]
+      },
+      {
+        "id": "caudal-border",
+        "name": "Caudal border",
+        "surface": "both",
+        "group": "borders",
+        "facts": [
+          "On the caudal side of the scapula",
+          "Thick near the ventral angle, where it bears the infraglenoid tubercle"
+        ]
+      },
+      {
+        "id": "dorsal-border",
+        "name": "Dorsal border",
+        "surface": "both",
+        "group": "borders",
+        "facts": [
+          "On the dorsal side of the scapula",
+          "Extends from the cranial angle to the caudal angle",
+          "Extended by the scapular cartilage"
+        ]
+      },
+      {
+        "id": "cranial-angle",
+        "name": "Cranial angle",
+        "surface": "both",
+        "group": "angles",
+        "facts": [
+          "Located on the cranial side (where cranial and dorsal borders meet)"
+        ]
+      },
+      {
+        "id": "caudal-angle",
+        "name": "Caudal angle",
+        "surface": "both",
+        "group": "angles",
+        "facts": [
+          "Located on the caudal side (where caudal and dorsal borders meet)"
+        ]
+      },
+      {
+        "id": "ventral-angle",
+        "name": "Ventral angle",
+        "surface": "both",
+        "group": "angles",
+        "facts": [
+          "Located on the expanded distal end of the scapula",
+          "Enters into the formation of the shoulder joint"
+        ]
+      },
+      {
+        "id": "hamate-process",
+        "name": "Hamate process",
+        "surface": "lateral",
+        "group": "lateral surface",
+        "facts": [
+          "In carnivores the acromion is modified to form a projection called the hamate process",
+          "Found in the dog and the cat"
+        ]
+      },
+      {
+        "id": "suprahamate-process",
+        "name": "Suprahamate process",
+        "surface": "lateral",
+        "group": "lateral surface",
+        "facts": [
+          "An additional feature found in cats",
+          "Cat has both hamate and suprahamate processes"
+        ]
+      },
+      {
+        "id": "tuber-spinae",
+        "name": "Tuber spinae",
+        "surface": "lateral",
+        "group": "lateral surface",
+        "facts": [
+          "A thickened part of the spine (see the species table for how prominent it is)"
+        ]
+      }
+    ],
+    "shoulderJoint": {
+      "name": "Shoulder joint (scapulohumeral joint)",
+      "scapularComponent": "Glenoid cavity",
+      "humeralComponent": "Head of the humerus",
+      "type": "Ball and socket synovial joint",
+      "note": "The scapula contributes to the shoulder joint through its glenoid cavity, which articulates with the head of the humerus."
+    },
+    "muscleAttachments": {
+      "definitions": {
+        "extrinsic": "Connect the thoracic limb to the trunk, neck or head",
+        "intrinsic": "Originate and insert within the limb itself"
+      },
+      "extrinsic": [
+        {
+          "muscle": "Serratus ventralis",
+          "attachment": "Insertion on the serrated face"
+        },
+        {
+          "muscle": "Trapezius",
+          "attachment": "Insertion on the scapular spine"
+        },
+        {
+          "muscle": "Omotransversarius",
+          "attachment": "Attachment to the distal part of the spine (acromion region)"
+        },
+        {
+          "muscle": "Rhomboideus",
+          "attachment": "Dorsal border",
+          "note": "From the coloured drawing only, not in the written table"
+        }
+      ],
+      "intrinsic": [
+        {
+          "muscle": "Supraspinatus",
+          "attachment": "Origin from the supraspinous fossa"
+        },
+        {
+          "muscle": "Infraspinatus",
+          "attachment": "Origin from the infraspinous fossa"
+        },
+        {
+          "muscle": "Subscapularis",
+          "attachment": "Origin from the subscapular fossa"
+        },
+        {
+          "muscle": "Deltoideus",
+          "attachment": "Origin from the scapular spine and acromion"
+        },
+        {
+          "muscle": "Teres major",
+          "attachment": "Origin from the caudal border (near the caudal angle)"
+        },
+        {
+          "muscle": "Teres minor",
+          "attachment": "Caudal border near the neck",
+          "note": "From the coloured drawing only, not in the written table"
+        },
+        {
+          "muscle": "Triceps brachii, long head",
+          "attachment": "Origin from the caudal border"
+        },
+        {
+          "muscle": "Biceps brachii",
+          "attachment": "Origin from the supraglenoid tubercle"
+        },
+        {
+          "muscle": "Coracobrachialis",
+          "attachment": "Origin from the coracoid process"
+        }
+      ],
+      "keyDistinctions": [
+        "The trapezius inserts on the scapula; it does not originate there.",
+        "The serratus ventralis inserts on the serrated face.",
+        "The supraspinatus and infraspinatus originate from their respective fossae.",
+        "The biceps brachii originates from the supraglenoid tubercle.",
+        "The coracobrachialis originates from the coracoid process."
+      ]
+    },
+    "comparative": {
+      "generalShape": "Approximately triangular. More clearly triangular in ungulates (hoofed animals) than in carnivores (dogs and cats).",
+      "acromionPresence": {
+        "horse": "Absent",
+        "pig": "Absent",
+        "dog": "Present",
+        "cat": "Present",
+        "sheep": "Present",
+        "goat": "Present",
+        "cattle": "Present"
+      },
+      "hamateAndSuprahamate": "In carnivores the acromion is modified to form a projection called the hamate process. The suprahamate process is an additional feature found in cats.",
+      "summary": [
+        "Horse and pig: no acromion",
+        "Dog: hamate process",
+        "Cat: both hamate and suprahamate processes"
+      ],
+      "table": {
+        "species": [
+          "horse",
+          "cattle",
+          "pig",
+          "dog",
+          "cat"
+        ],
+        "rows": [
+          {
+            "feature": "Shape",
+            "horse": "Triangular",
+            "cattle": "More distinctly triangular",
+            "pig": "Broad, relatively rhomboid",
+            "dog": "Narrow and elongated",
+            "cat": "More rounded"
+          },
+          {
+            "feature": "Position of spine",
+            "horse": "Slightly caudal to centre",
+            "cattle": "More cranially positioned",
+            "pig": "Near centre",
+            "dog": "Near centre",
+            "cat": "Near centre"
+          },
+          {
+            "feature": "Supraspinous fossa",
+            "horse": "About 1/3 of lateral surface",
+            "cattle": "Narrow, about 1/4",
+            "pig": "Relatively small",
+            "dog": "Approximately equal to infraspinous fossa",
+            "cat": "Approximately equal to infraspinous fossa"
+          },
+          {
+            "feature": "Infraspinous fossa",
+            "horse": "About 2/3",
+            "cattle": "Much larger",
+            "pig": "Relatively large",
+            "dog": "Approximately equal",
+            "cat": "Approximately equal"
+          },
+          {
+            "feature": "Acromion",
+            "horse": "Absent",
+            "cattle": "Present, relatively small",
+            "pig": "Absent",
+            "dog": "Present",
+            "cat": "Present"
+          },
+          {
+            "feature": "Hamate process",
+            "horse": "Absent",
+            "cattle": "Absent",
+            "pig": "Absent",
+            "dog": "Present",
+            "cat": "Present"
+          },
+          {
+            "feature": "Suprahamate process",
+            "horse": "Absent",
+            "cattle": "Absent",
+            "pig": "Absent",
+            "dog": "Absent",
+            "cat": "Present"
+          },
+          {
+            "feature": "Scapular cartilage",
+            "horse": "Large",
+            "cattle": "Large",
+            "pig": "Present",
+            "dog": "Small",
+            "cat": "Small"
+          },
+          {
+            "feature": "Glenoid notch",
+            "horse": "Present",
+            "cattle": "Absent",
+            "pig": "Absent",
+            "dog": "Absent",
+            "cat": "Absent"
+          },
+          {
+            "feature": "Cranial border",
+            "horse": "Relatively straight",
+            "cattle": "Relatively straight",
+            "pig": "Convex",
+            "dog": "Convex",
+            "cat": "Strongly convex"
+          },
+          {
+            "feature": "Coracoid process",
+            "horse": "Well developed",
+            "cattle": "Small",
+            "pig": "Small",
+            "dog": "Small / indistinct",
+            "cat": "Small"
+          },
+          {
+            "feature": "Tuber spinae",
+            "horse": "Prominent",
+            "cattle": "Present",
+            "pig": "Very prominent, recurved caudally",
+            "dog": "Rudimentary",
+            "cat": "Present"
+          }
+        ]
+      }
+    }
+  },
+  "radiusAndUlna": {
+    "species": [
+      "dog",
+      "cat",
+      "horse",
+      "pig",
+      "cattle"
+    ],
+    "rows": [
+      {
+        "feature": "Radius: relative development",
+        "dog": "Less dominant than in ungulates",
+        "cat": "Less dominant",
+        "horse": "Stronger than ulna",
+        "pig": "Stronger than ulna",
+        "cattle": "Stronger than ulna"
+      },
+      {
+        "feature": "Radius: proximal extremity",
+        "dog": "Tends towards a more circular shape (carnivore feature)",
+        "cat": "Tends towards a more circular shape",
+        "horse": "Transversely widened (ungulate feature)",
+        "pig": "Transversely widened (ungulate feature)",
+        "cattle": "Transversely widened (ungulate feature)"
+      },
+      {
+        "feature": "Radius: distal articular surface",
+        "dog": "Slightly concave and ovoid",
+        "cat": "Slightly concave and ovoid",
+        "horse": "Concave cranially and convex caudally",
+        "pig": "Concave cranially and convex caudally",
+        "cattle": "Concave cranially and convex caudally"
+      },
+      {
+        "feature": "Radius: lateral distal projection",
+        "dog": "Formed by the ulna",
+        "cat": "Formed by the ulna",
+        "horse": "Formed by the part of the radius representing the incorporated ulna",
+        "pig": "Formed by the ulna",
+        "cattle": "Formed by the ulna"
+      },
+      {
+        "feature": "Ulna: shaft",
+        "dog": "Slender and extends the full length of the radius",
+        "cat": null,
+        "horse": "Greatly reduced; tapers and ends at mid-forearm level",
+        "pig": "Intermediate",
+        "cattle": "Intermediate"
+      },
+      {
+        "feature": "Ulna: distal extremity",
+        "dog": "Separate; has a small facet for the radius and continues as the lateral styloid process",
+        "cat": null,
+        "horse": "Distal part incorporated into the radius during fetal time",
+        "pig": "Intermediate",
+        "cattle": "Intermediate"
+      },
+      {
+        "feature": "Relationship between radius and ulna",
+        "dog": "Separate bones with an interosseous space",
+        "cat": "Carnivore pattern; some supination remains",
+        "horse": "Fused, except for the distinct upper end of the ulna",
+        "pig": "Intermediate",
+        "cattle": "Intermediate"
+      },
+      {
+        "feature": "Supination",
+        "dog": "Approximately 45°",
+        "cat": "Somewhat more than in the dog",
+        "horse": "Rotation effectively restricted by fusion",
+        "pig": "Intermediate",
+        "cattle": "Intermediate"
+      },
+      {
+        "feature": "Radius / ulna fused or not",
+        "dog": "Separate",
+        "cat": "Separate",
+        "horse": "Fused, not distinguished",
+        "pig": "Separate",
+        "cattle": "Fused, easily distinguished"
+      }
+    ]
+  },
+  "metacarpals": [
+    {
+      "species": "horse",
+      "bones": "3 (II, III, IV)",
+      "features": "III is the large cannon bone. II and IV are reduced splint bones."
+    },
+    {
+      "species": "cattle",
+      "bones": "Mainly 1 fused bone",
+      "features": "III and IV are fused to form the cannon bone."
+    },
+    {
+      "species": "sheep",
+      "bones": "Mainly 1 fused bone",
+      "features": "III and IV are fused to form the cannon bone."
+    },
+    {
+      "species": "goat",
+      "bones": "Mainly 1 fused bone",
+      "features": "III and IV are fused to form the cannon bone."
+    },
+    {
+      "species": "pig",
+      "bones": "4 (II-V)",
+      "features": "Separate bones; III and IV are better developed."
+    },
+    {
+      "species": "dog",
+      "bones": "5 (I-V)",
+      "features": "All five are separate; I is reduced."
+    },
+    {
+      "species": "cat",
+      "bones": "5 (I-V)",
+      "features": "All five are separate; I is reduced."
+    }
+  ],
+  "digits": [
+    {
+      "species": "horse",
+      "digitsInManus": "1",
+      "weightBearing": "III"
+    },
+    {
+      "species": "cattle",
+      "digitsInManus": "2 main digits + 2 dewclaws",
+      "weightBearing": "III and IV"
+    },
+    {
+      "species": "sheep",
+      "digitsInManus": "2 main digits + 2 dewclaws",
+      "weightBearing": "III and IV"
+    },
+    {
+      "species": "goat",
+      "digitsInManus": "2 main digits + 2 dewclaws",
+      "weightBearing": "III and IV"
+    },
+    {
+      "species": "pig",
+      "digitsInManus": "4",
+      "weightBearing": "Mainly III and IV"
+    },
+    {
+      "species": "dog",
+      "digitsInManus": "5",
+      "weightBearing": "II-V; I is usually non-weight-bearing"
+    },
+    {
+      "species": "cat",
+      "digitsInManus": "5",
+      "weightBearing": "II-V; I is usually non-weight-bearing"
+    }
+  ],
+  "phalanges": [
+    {
+      "species": "horse",
+      "perMainDigit": "3",
+      "features": "P1, P2 and P3 in digit III"
+    },
+    {
+      "species": "cattle",
+      "perMainDigit": "3",
+      "features": "Each of digits III and IV has three phalanges."
+    },
+    {
+      "species": "sheep",
+      "perMainDigit": "3",
+      "features": "Each main digit has three phalanges."
+    },
+    {
+      "species": "goat",
+      "perMainDigit": "3",
+      "features": "Each main digit has three phalanges."
+    },
+    {
+      "species": "pig",
+      "perMainDigit": "3",
+      "features": "Each of the 4 digits has three phalanges."
+    },
+    {
+      "species": "dog",
+      "perMainDigit": "3 in II-V; 2 in I",
+      "features": "Digit I lacks the middle phalanx."
+    },
+    {
+      "species": "cat",
+      "perMainDigit": "3 in II-V; 2 in I",
+      "features": "Digit I lacks the middle phalanx."
+    }
+  ],
+  "flags": [
+    "LATERAL VIEW DRAWING: a blue strip near the caudal border is labelled 'Subscapularis'. Subscapularis is on the medial (costal) surface, so this label looks wrong. It may be meant as teres minor or another muscle. Please check with your lecture notes.",
+    "MEDIAL VIEW DRAWING: 'Teres minor' is labelled on the medial view. Teres minor normally attaches on the lateral side (caudal border near the neck). Please check.",
+    "LATERAL VIEW DRAWING: one label reads 'Triceps brachii, long head, teres minor' (with 'major' crossed out) pointing at a single brown strip. I kept both muscles but could not tell which colour belongs to which.",
+    "OSTEOLOGY TERMS: the example for 'Spine' is written as 'Subcapsular spine'. There is no subscapular spine; I changed it to 'Scapular spine'. Please confirm.",
+    "SPELLING: 'subcapsular' was written for 'subscapular' in several places, and 'scapsular' for 'scapular'. I used the standard spelling.",
+    "MEDIAL SURFACE: you crossed out 'subscapularis' and wrote 'serratus ventralis' for the serrated face. I used your correction (serratus ventralis).",
+    "RHOMBOIDEUS and TERES MINOR appear in the coloured drawing but not in the written muscle tables. I added them from the drawing; the written attachment for each is my reading of the drawing.",
+    "SCAPULA COMPARATIVE TABLE: sheep and goat columns are missing (only horse, cattle, pig, dog, cat). The app will not ask sheep/goat questions on these rows until you add them.",
+    "SCAPULA COMPARATIVE TABLE, 'Tuber spinae': cat 'Present' and cattle 'Present' are worth double-checking with your textbook. The tuber spinae is usually described as a feature of the horse and pig.",
+    "SCAPULA COMPARATIVE TABLE, 'Glenoid notch': cattle 'Absent' is worth double-checking; some texts describe a glenoid notch in ruminants too.",
+    "RADIUS/ULNA TABLE: the cat cells for 'Ulna: shaft' and 'Ulna: distal extremity' are empty in your notes. They are left blank (null).",
+    "RADIUS/ULNA TABLE: sheep and goat columns are missing.",
+    "RADIUS/ULNA TABLE: pig and cattle are written as 'Intermediate' in several rows. That is fine for study, but it is vague for quiz questions, so the app will not use those cells as answers unless you add more detail.",
+    "Two photos (211253 and 211743) are the same 'Comparative anatomy of phalanges' page. It is transcribed once.",
+    "Notes cover only the thoracic limb. There are no notes yet for the humerus or carpal bones.",
+    "TUBER SPINAE: your notes only list it in the species table, with no description. The app's one-line description ('a thickened part of the spine') is mine, please check it."
+  ]
+}

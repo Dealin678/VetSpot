@@ -1,0 +1,593 @@
+// VetSpot main file: sets up the 3D view, species picker, tapping parts,
+// labels, and the quiz.
+
+import * as THREE from 'three';
+import { OrbitControls } from 'three/OrbitControls';
+import { makeScapula } from './scapula-model.js';
+
+// ================= 1. Load the notes data =================
+
+const response = await fetch('data/thoracic-limb-notes.json');
+const notes = await response.json();
+
+// Look up a part's info by its id, e.g. partsById['spine']
+const partsById = {};
+for (const part of notes.scapula.parts) {
+  partsById[part.id] = part;
+}
+
+const SPECIES = ['dog', 'cat', 'pig', 'horse', 'cattle', 'goat', 'sheep'];
+
+// Which row of the species table belongs to which part
+const PART_TO_TABLE_ROW = {
+  'spine': 'Position of spine',
+  'supraspinous-fossa': 'Supraspinous fossa',
+  'infraspinous-fossa': 'Infraspinous fossa',
+  'acromion': 'Acromion',
+  'hamate-process': 'Hamate process',
+  'suprahamate-process': 'Suprahamate process',
+  'scapular-cartilage': 'Scapular cartilage',
+  'cranial-border': 'Cranial border',
+  'coracoid-process': 'Coracoid process',
+  'tuber-spinae': 'Tuber spinae'
+};
+
+function capitalise(word) {
+  return word.charAt(0).toUpperCase() + word.slice(1);
+}
+
+// Find what the species table says, e.g. tableValue('Shape', 'horse') -> 'Triangular'
+function tableValue(feature, species) {
+  const row = notes.scapula.comparative.table.rows.find(r => r.feature === feature);
+  return row ? row[species] : undefined;
+}
+
+// ================= 2. Set up the 3D scene =================
+
+const viewer = document.getElementById('viewer');
+const labelLayer = document.getElementById('labels');
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x2b2b33);
+
+const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(window.devicePixelRatio);
+renderer.localClippingEnabled = true; // lets one surface be split into two fossae
+viewer.insertBefore(renderer.domElement, labelLayer);
+
+// Lights so the bone has shading
+scene.add(new THREE.AmbientLight(0xffffff, 0.7));
+const frontLight = new THREE.DirectionalLight(0xffffff, 1.6);
+frontLight.position.set(3, 4, 5);
+scene.add(frontLight);
+const backLight = new THREE.DirectionalLight(0xffffff, 1.0);
+backLight.position.set(-3, -2, -5);
+scene.add(backLight);
+
+// Drag to rotate, pinch to zoom
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enablePan = false;
+controls.minDistance = 3;
+controls.maxDistance = 12;
+controls.addEventListener('change', updateLabels);
+
+// ================= 3. The bone and the species picker =================
+
+let currentMode = 'explore';
+let currentSpecies = 'dog';
+let scapula = null;
+let tappableMeshes = [];
+
+function loadSpecies(species) {
+  currentSpecies = species;
+  if (scapula) {
+    scene.remove(scapula);
+  }
+  scapula = makeScapula(species);
+  scene.add(scapula);
+
+  // Every mesh that has a partId can be tapped
+  tappableMeshes = [];
+  scapula.traverse(object => {
+    if (object.isMesh && object.userData.partId) {
+      object.userData.originalColor = object.material.color.getHex();
+      tappableMeshes.push(object);
+    }
+  });
+
+  // Mark the chosen species button
+  for (const button of document.querySelectorAll('#species-picker button')) {
+    button.classList.toggle('active', button.dataset.species === species);
+  }
+  document.getElementById('viewer-note').textContent =
+    capitalise(species) + ' scapula (left) · placeholder shape, not a real bone';
+
+  makeLabels();
+  if (currentMode === 'explore') {
+    showSpeciesSummary();
+  }
+}
+
+// Build the species buttons
+const picker = document.getElementById('species-picker');
+for (const species of SPECIES) {
+  const button = document.createElement('button');
+  button.textContent = capitalise(species);
+  button.dataset.species = species;
+  button.addEventListener('click', () => loadSpecies(species));
+  picker.appendChild(button);
+}
+
+// ================= 4. Views =================
+
+const VIEWS = {
+  lateral: [2.2, 0.8, 6.6],
+  medial: [-2.2, 0.8, -6.6],
+  cranial: [-7, 0.5, 0.01],
+  caudal: [7, 0.5, 0.01],
+  dorsal: [0.01, 7, 0.5],
+  ventral: [0.01, -7, 0.5]
+};
+
+function showView(name) {
+  const [x, y, z] = VIEWS[name];
+  // Aim a little above the middle, so the cartilage on top fits on screen
+  camera.position.set(x, y + 0.3, z);
+  controls.target.set(0, 0.3, 0);
+  controls.update();
+}
+
+for (const button of document.querySelectorAll('[data-view]')) {
+  button.addEventListener('click', () => showView(button.dataset.view));
+}
+
+// Keep the 3D picture the same size as its box
+function resize() {
+  const width = viewer.clientWidth;
+  const height = viewer.clientHeight;
+  renderer.setSize(width, height);
+  camera.aspect = width / height;
+  camera.updateProjectionMatrix();
+  updateLabels();
+}
+window.addEventListener('resize', resize);
+
+function animate() {
+  controls.update();
+  renderer.render(scene, camera);
+  requestAnimationFrame(animate);
+}
+
+// ================= 5. Labels on the bone =================
+
+let labelsOn = false;
+const labelToggle = document.getElementById('toggle-labels');
+labelToggle.addEventListener('click', () => {
+  labelsOn = !labelsOn;
+  labelToggle.classList.toggle('active', labelsOn);
+  labelToggle.textContent = labelsOn ? 'Hide labels' : 'Show labels';
+  updateLabels();
+});
+
+function makeLabels() {
+  labelLayer.innerHTML = '';
+  for (const mesh of tappableMeshes) {
+    const label = document.createElement('span');
+    label.className = 'label';
+    label.textContent = partsById[mesh.userData.partId].name;
+    labelLayer.appendChild(label);
+    mesh.userData.label = label;
+  }
+  updateLabels();
+}
+
+const labelRay = new THREE.Raycaster();
+
+// Put each label over its part, and hide labels whose part is behind the bone
+function updateLabels() {
+  const showLabels = labelsOn && currentMode === 'explore';
+  labelLayer.classList.toggle('hidden', !showLabels);
+  if (!showLabels) return;
+
+  const width = viewer.clientWidth;
+  const height = viewer.clientHeight;
+  for (const mesh of tappableMeshes) {
+    const point = mesh.userData.labelAt;
+    const label = mesh.userData.label;
+
+    // Is another part in front of this point?
+    const toPoint = point.clone().sub(camera.position);
+    const distance = toPoint.length();
+    labelRay.set(camera.position, toPoint.normalize());
+    const hit = firstVisibleHit(labelRay.intersectObjects(scapula.children, false));
+    const hidden = hit && hit.object.userData.partId !== mesh.userData.partId && hit.distance < distance - 0.05;
+
+    const onScreen = point.clone().project(camera);
+    label.style.left = ((onScreen.x + 1) / 2) * width + 'px';
+    label.style.top = ((1 - onScreen.y) / 2) * height + 'px';
+    label.style.display = hidden ? 'none' : 'block';
+  }
+}
+
+// ================= 6. Highlighting parts =================
+
+const SELECTED_COLOR = 0xffa040;
+const QUIZ_TARGET_COLOR = 0x50c8ff;
+const CORRECT_COLOR = 0x40c040;
+
+function clearHighlights() {
+  for (const mesh of tappableMeshes) {
+    mesh.material.color.setHex(mesh.userData.originalColor);
+  }
+}
+
+function highlightPart(partId, color) {
+  clearHighlights();
+  for (const mesh of tappableMeshes) {
+    if (mesh.userData.partId === partId) {
+      mesh.material.color.setHex(color);
+    }
+  }
+}
+
+// ================= 7. Tapping on the bone =================
+
+const raycaster = new THREE.Raycaster();
+let pointerDownAt = null;
+
+renderer.domElement.addEventListener('pointerdown', event => {
+  pointerDownAt = { x: event.clientX, y: event.clientY };
+});
+
+renderer.domElement.addEventListener('pointerup', event => {
+  if (!pointerDownAt) return;
+  // If the finger moved a lot, it was a rotate, not a tap
+  const moved = Math.hypot(event.clientX - pointerDownAt.x, event.clientY - pointerDownAt.y);
+  pointerDownAt = null;
+  if (moved > 8) return;
+
+  const partId = findTappedPart(event);
+  if (partId) {
+    onPartTapped(partId);
+  }
+});
+
+// Skip hits on hidden (clipped) halves of a surface
+function firstVisibleHit(hits) {
+  for (const hit of hits) {
+    const planes = hit.object.material.clippingPlanes;
+    const isHidden = planes && planes.some(plane => plane.distanceToPoint(hit.point) < 0);
+    if (!isHidden) return hit;
+  }
+  return null;
+}
+
+function findTappedPart(event) {
+  const box = renderer.domElement.getBoundingClientRect();
+  const pointer = new THREE.Vector2(
+    ((event.clientX - box.left) / box.width) * 2 - 1,
+    -((event.clientY - box.top) / box.height) * 2 + 1
+  );
+  raycaster.setFromCamera(pointer, camera);
+  const hit = firstVisibleHit(raycaster.intersectObjects(scapula.children, false));
+  return hit ? hit.object.userData.partId || null : null;
+}
+
+function onPartTapped(partId) {
+  if (currentMode === 'explore') {
+    highlightPart(partId, SELECTED_COLOR);
+    showPartInfo(partId);
+  } else if (currentQuestion && currentQuestion.type === 'find' && !currentQuestion.answered) {
+    checkFindAnswer(partId);
+  }
+}
+
+// ================= 8. Explore mode =================
+
+function fillList(items) {
+  const list = document.getElementById('part-facts');
+  list.innerHTML = '';
+  for (const text of items) {
+    const item = document.createElement('li');
+    item.textContent = text;
+    list.appendChild(item);
+  }
+}
+
+function showPartInfo(partId) {
+  const part = partsById[partId];
+  document.getElementById('part-name').textContent = part.name;
+  document.getElementById('part-where').textContent = 'Group: ' + part.group + ' · Surface: ' + part.surface;
+
+  const facts = part.facts.slice();
+  const feature = PART_TO_TABLE_ROW[partId];
+  const value = feature ? tableValue(feature, currentSpecies) : undefined;
+  if (value) {
+    facts.push('In the ' + currentSpecies + ': ' + value);
+  }
+  fillList(facts);
+}
+
+// When nothing is tapped, show the key scapula features of the chosen species
+function showSpeciesSummary() {
+  document.getElementById('part-name').textContent = capitalise(currentSpecies) + ' scapula: key features';
+  document.getElementById('part-where').textContent = 'Tap any part of the bone for its notes. Drag to rotate, pinch to zoom.';
+
+  const items = [];
+  for (const row of notes.scapula.comparative.table.rows) {
+    if (row[currentSpecies]) {
+      items.push(row.feature + ': ' + row[currentSpecies]);
+    }
+  }
+  if (items.length === 0) {
+    items.push('Acromion: ' + notes.scapula.comparative.acromionPresence[currentSpecies]);
+    items.push('Your notes have no ' + currentSpecies + ' column in the scapula species table yet, so this shape follows the cattle pattern.');
+  }
+  fillList(items);
+}
+
+// ================= 9. Switching between Explore and Quiz =================
+
+document.getElementById('tab-explore').addEventListener('click', () => setMode('explore'));
+document.getElementById('tab-quiz').addEventListener('click', () => setMode('quiz'));
+
+function setMode(mode) {
+  currentMode = mode;
+  document.getElementById('tab-explore').classList.toggle('active', mode === 'explore');
+  document.getElementById('tab-quiz').classList.toggle('active', mode === 'quiz');
+  document.getElementById('explore-panel').classList.toggle('hidden', mode !== 'explore');
+  document.getElementById('quiz-panel').classList.toggle('hidden', mode !== 'quiz');
+  clearHighlights();
+  if (mode === 'explore') {
+    showSpeciesSummary();
+  }
+  resize();
+}
+
+// ================= 10. Quiz: building the questions =================
+
+function randomItem(list) {
+  return list[Math.floor(Math.random() * list.length)];
+}
+
+function shuffle(list) {
+  const copy = list.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+// Pick the right answer plus up to 3 different wrong answers, in random order
+function makeChoices(correct, wrongOptions) {
+  const wrong = shuffle([...new Set(wrongOptions)].filter(option => option !== correct)).slice(0, 3);
+  return shuffle([correct, ...wrong]);
+}
+
+// Only ask about parts that exist on the bone on screen (e.g. no acromion in the horse)
+function partsOnScreen() {
+  const ids = new Set(tappableMeshes.map(mesh => mesh.userData.partId));
+  return notes.scapula.parts.filter(part => ids.has(part.id));
+}
+
+// "Find the part": tap the named part on the bone
+function makeFindQuestion() {
+  const part = randomItem(partsOnScreen());
+  return { type: 'find', partId: part.id, text: 'Tap the ' + part.name.toLowerCase() + '.' };
+}
+
+// "Name it": a part is highlighted, pick its name
+function makeNameQuestion() {
+  const part = randomItem(partsOnScreen());
+  return {
+    type: 'choice',
+    text: 'What is the highlighted (blue) part?',
+    highlight: part.id,
+    correct: part.name,
+    choices: makeChoices(part.name, notes.scapula.parts.map(p => p.name))
+  };
+}
+
+// "Which species?": show a random species' scapula
+function makeWhichSpeciesQuestion() {
+  // Sheep and goat share the cattle-like placeholder shape, so leave them out here
+  const species = randomItem(['dog', 'cat', 'pig', 'horse', 'cattle']);
+  loadSpecies(species);
+  showView('lateral');
+  return {
+    type: 'choice',
+    text: 'Spot test: which species does this scapula belong to?',
+    correct: capitalise(species),
+    choices: makeChoices(capitalise(species), ['Dog', 'Cat', 'Pig', 'Horse', 'Cattle'])
+  };
+}
+
+// Collect all species comparison tables into one simple list of rows.
+// Each row looks like: { topic, feature, values: { horse: '...', dog: '...' } }
+function collectComparisonRows() {
+  const rows = [];
+
+  for (const row of notes.scapula.comparative.table.rows) {
+    const { feature, ...values } = row;
+    rows.push({ topic: 'Scapula', feature: feature, values: values });
+  }
+  rows.push({ topic: 'Scapula', feature: 'Acromion', values: notes.scapula.comparative.acromionPresence });
+
+  for (const row of notes.radiusAndUlna.rows) {
+    const { feature, ...values } = row;
+    rows.push({ topic: 'Radius & ulna', feature: feature, values: values });
+  }
+
+  const simpleTables = [
+    { list: notes.metacarpals, key: 'bones', topic: 'Metacarpals', feature: 'Metacarpal bones' },
+    { list: notes.metacarpals, key: 'features', topic: 'Metacarpals', feature: 'Important feature' },
+    { list: notes.digits, key: 'digitsInManus', topic: 'Digits', feature: 'Number of digits in the manus' },
+    { list: notes.digits, key: 'weightBearing', topic: 'Digits', feature: 'Weight-bearing digits' },
+    { list: notes.phalanges, key: 'perMainDigit', topic: 'Phalanges', feature: 'Phalanges per main digit' }
+  ];
+  for (const table of simpleTables) {
+    const values = {};
+    for (const entry of table.list) {
+      values[entry.species] = entry[table.key];
+    }
+    rows.push({ topic: table.topic, feature: table.feature, values: values });
+  }
+
+  return rows;
+}
+
+const comparisonRows = collectComparisonRows();
+
+// Empty or vague answers ("Intermediate") make bad quiz answers, so skip them
+function isUsableAnswer(value) {
+  return value && value !== 'Intermediate';
+}
+
+function makeSpeciesQuestion() {
+  // Try a few times to find a row that makes a good question
+  for (let attempt = 0; attempt < 30; attempt++) {
+    const row = randomItem(comparisonRows);
+    const species = Object.keys(row.values).filter(s => isUsableAnswer(row.values[s]));
+    if (species.length < 2) continue;
+
+    const chosenSpecies = randomItem(species);
+    const answer = row.values[chosenSpecies];
+    const otherAnswers = species.map(s => row.values[s]).filter(v => v !== answer);
+    if (otherAnswers.length === 0) continue;
+
+    // If only one species has this answer, sometimes ask it the other way round
+    const speciesWithAnswer = species.filter(s => row.values[s] === answer);
+    if (speciesWithAnswer.length === 1 && Math.random() < 0.5) {
+      return {
+        type: 'choice',
+        text: row.topic + ' (' + row.feature + '): which species is "' + answer + '"?',
+        correct: capitalise(chosenSpecies),
+        choices: makeChoices(capitalise(chosenSpecies), species.map(capitalise))
+      };
+    }
+
+    return {
+      type: 'choice',
+      text: row.topic + ': ' + row.feature + ' in the ' + chosenSpecies + '?',
+      correct: answer,
+      choices: makeChoices(answer, otherAnswers)
+    };
+  }
+  return makeNameQuestion();
+}
+
+function makeMuscleQuestion() {
+  const muscles = [
+    ...notes.scapula.muscleAttachments.extrinsic,
+    ...notes.scapula.muscleAttachments.intrinsic
+  ];
+  const muscle = randomItem(muscles);
+  return {
+    type: 'choice',
+    text: 'Where does the ' + muscle.muscle + ' attach on the scapula?',
+    correct: muscle.attachment,
+    choices: makeChoices(muscle.attachment, muscles.map(m => m.attachment))
+  };
+}
+
+function makeQuestion(kind) {
+  if (kind === 'mixed') {
+    kind = randomItem(['find', 'name', 'whichspecies', 'species', 'muscles']);
+  }
+  if (kind === 'find') return makeFindQuestion();
+  if (kind === 'name') return makeNameQuestion();
+  if (kind === 'whichspecies') return makeWhichSpeciesQuestion();
+  if (kind === 'species') return makeSpeciesQuestion();
+  return makeMuscleQuestion();
+}
+
+// ================= 11. Quiz: showing questions and checking answers =================
+
+let currentQuestion = null;
+let score = 0;
+let asked = 0;
+
+const questionText = document.getElementById('question');
+const choicesBox = document.getElementById('choices');
+const feedback = document.getElementById('feedback');
+
+document.getElementById('next-question').addEventListener('click', showNextQuestion);
+
+function showNextQuestion() {
+  const kind = document.getElementById('quiz-type').value;
+  currentQuestion = makeQuestion(kind);
+  asked++;
+  updateScore();
+
+  questionText.textContent = currentQuestion.text;
+  feedback.textContent = '';
+  choicesBox.innerHTML = '';
+  clearHighlights();
+
+  if (currentQuestion.highlight) {
+    highlightPart(currentQuestion.highlight, QUIZ_TARGET_COLOR);
+  }
+
+  if (currentQuestion.type === 'choice') {
+    for (const choice of currentQuestion.choices) {
+      const button = document.createElement('button');
+      button.textContent = choice;
+      button.addEventListener('click', () => checkChoiceAnswer(button, choice));
+      choicesBox.appendChild(button);
+    }
+  }
+}
+
+function checkChoiceAnswer(clickedButton, choice) {
+  if (currentQuestion.answered) return;
+  currentQuestion.answered = true;
+
+  // Colour the right answer green, and the wrong pick red
+  for (const button of choicesBox.children) {
+    if (button.textContent === currentQuestion.correct) {
+      button.classList.add('correct');
+    }
+  }
+  if (choice === currentQuestion.correct) {
+    score++;
+    feedback.textContent = 'Correct!';
+  } else {
+    clickedButton.classList.add('wrong');
+    feedback.textContent = 'Not quite. The answer is shown in green.';
+  }
+  updateScore();
+}
+
+function checkFindAnswer(tappedPartId) {
+  currentQuestion.answered = true;
+  const correctPart = partsById[currentQuestion.partId];
+  highlightPart(currentQuestion.partId, CORRECT_COLOR);
+  if (tappedPartId === currentQuestion.partId) {
+    score++;
+    feedback.textContent = 'Correct!';
+  } else {
+    feedback.textContent = 'You tapped the ' + partsById[tappedPartId].name.toLowerCase() +
+      '. The ' + correctPart.name.toLowerCase() + ' is shown in green.';
+  }
+  updateScore();
+}
+
+function updateScore() {
+  document.getElementById('score').textContent = 'Score: ' + score + ' / ' + asked;
+}
+
+// ================= 12. Start =================
+
+loadSpecies('dog');
+showView('lateral');
+resize();
+animate();
+
+// Make it work offline (installable app).
+// Some places (like a preview inside Claude) don't allow this, so ignore errors.
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
