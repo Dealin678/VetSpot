@@ -15,7 +15,8 @@
     {
       "imports": {
         "three": "./lib/three/three.module.js",
-        "three/OrbitControls": "./lib/three/OrbitControls.js"
+        "three/OrbitControls": "./lib/three/OrbitControls.js",
+        "three/GLTFLoader": "./lib/three/loaders/GLTFLoader.js"
       }
     }
   </script>
@@ -36,6 +37,7 @@
   <div id="viewer">
     <div id="labels" class="hidden"></div>
     <div id="viewer-note"></div>
+    <a id="model-credit" class="hidden" target="_blank" rel="noopener"></a>
     <button id="toggle-labels">Show labels</button>
     <div class="view-buttons">
       <button data-view="lateral">Lateral</button>

@@ -3,6 +3,7 @@
 
 import * as THREE from 'three';
 import { OrbitControls } from 'three/OrbitControls';
+import { GLTFLoader } from 'three/GLTFLoader';
 import { makeScapula } from './scapula-model.js';
 
 // ================= 1. Load the notes data =================
@@ -31,6 +32,59 @@ const PART_TO_TABLE_ROW = {
   'coracoid-process': 'Coracoid process',
   'tuber-spinae': 'Tuber spinae'
 };
+
+// Real 3D bone models. Species not listed here use the simple placeholder shape.
+// Each model file contains one mesh per part, named with the part's id.
+const REAL_MODELS = {
+  horse: {
+    file: 'models/horse-scapula.glb',
+    credit: 'Based on "Horse Skeleton" by Diego Luján García (CC BY 4.0), scapula cut out and labelled',
+    link: 'https://sketchfab.com/3d-models/horse-skeleton-eaca504567604e879b8ab2cf2763025e'
+  }
+};
+
+const gltfLoader = new GLTFLoader();
+
+// Find a label spot that lies on the part's surface: the corner point
+// closest to the middle of the part, nudged slightly outwards.
+function pointOnSurface(geometry) {
+  geometry.computeBoundingBox();
+  geometry.computeVertexNormals();
+  const middle = geometry.boundingBox.getCenter(new THREE.Vector3());
+  const positions = geometry.attributes.position;
+  const normals = geometry.attributes.normal;
+  const point = new THREE.Vector3();
+  let best = 0;
+  let bestDistance = Infinity;
+  for (let i = 0; i < positions.count; i++) {
+    const distance = point.fromBufferAttribute(positions, i).distanceTo(middle);
+    if (distance < bestDistance) {
+      bestDistance = distance;
+      best = i;
+    }
+  }
+  const normal = new THREE.Vector3().fromBufferAttribute(normals, best);
+  return new THREE.Vector3().fromBufferAttribute(positions, best).addScaledVector(normal, 0.03);
+}
+
+function loadRealModel(file) {
+  return gltfLoader.loadAsync(file).then(gltf => {
+    const group = new THREE.Group();
+    // Copy the meshes out so each one is a direct child (needed for tapping)
+    gltf.scene.updateMatrixWorld(true);
+    gltf.scene.traverse(object => {
+      if (!object.isMesh) return;
+      const mesh = new THREE.Mesh(
+        object.geometry.clone().applyMatrix4(object.matrixWorld),
+        new THREE.MeshStandardMaterial({ color: 0xe8dcc0, roughness: 0.75, side: THREE.DoubleSide })
+      );
+      mesh.userData.partId = object.name;
+      mesh.userData.labelAt = pointOnSurface(mesh.geometry);
+      group.add(mesh);
+    });
+    return group;
+  });
+}
 
 function capitalise(word) {
   return word.charAt(0).toUpperCase() + word.slice(1);
@@ -80,12 +134,15 @@ let currentSpecies = 'dog';
 let scapula = null;
 let tappableMeshes = [];
 
-function loadSpecies(species) {
+async function loadSpecies(species) {
   currentSpecies = species;
+  const realModel = REAL_MODELS[species];
+  const newScapula = realModel ? await loadRealModel(realModel.file) : makeScapula(species);
+  if (currentSpecies !== species) return; // another species was picked while loading
   if (scapula) {
     scene.remove(scapula);
   }
-  scapula = makeScapula(species);
+  scapula = newScapula;
   scene.add(scapula);
 
   // Every mesh that has a partId can be tapped
@@ -101,8 +158,14 @@ function loadSpecies(species) {
   for (const button of document.querySelectorAll('#species-picker button')) {
     button.classList.toggle('active', button.dataset.species === species);
   }
-  document.getElementById('viewer-note').textContent =
-    capitalise(species) + ' scapula (left) · placeholder shape, not a real bone';
+  document.getElementById('viewer-note').textContent = capitalise(species) + ' scapula (left) · ' +
+    (realModel ? 'real 3D model' : 'placeholder shape, not a real bone');
+  const credit = document.getElementById('model-credit');
+  credit.classList.toggle('hidden', !realModel);
+  if (realModel) {
+    credit.textContent = realModel.credit;
+    credit.href = realModel.link;
+  }
 
   makeLabels();
   if (currentMode === 'explore') {
@@ -191,6 +254,7 @@ function updateLabels() {
   labelLayer.classList.toggle('hidden', !showLabels);
   if (!showLabels) return;
 
+  camera.updateMatrixWorld(); // make sure the camera's latest position is used
   const width = viewer.clientWidth;
   const height = viewer.clientHeight;
   for (const mesh of tappableMeshes) {
@@ -392,10 +456,10 @@ function makeNameQuestion() {
 }
 
 // "Which species?": show a random species' scapula
-function makeWhichSpeciesQuestion() {
+async function makeWhichSpeciesQuestion() {
   // Sheep and goat share the cattle-like placeholder shape, so leave them out here
   const species = randomItem(['dog', 'cat', 'pig', 'horse', 'cattle']);
-  loadSpecies(species);
+  await loadSpecies(species);
   showView('lateral');
   return {
     type: 'choice',
@@ -493,7 +557,7 @@ function makeMuscleQuestion() {
   };
 }
 
-function makeQuestion(kind) {
+async function makeQuestion(kind) {
   if (kind === 'mixed') {
     kind = randomItem(['find', 'name', 'whichspecies', 'species', 'muscles']);
   }
@@ -516,9 +580,9 @@ const feedback = document.getElementById('feedback');
 
 document.getElementById('next-question').addEventListener('click', showNextQuestion);
 
-function showNextQuestion() {
+async function showNextQuestion() {
   const kind = document.getElementById('quiz-type').value;
-  currentQuestion = makeQuestion(kind);
+  currentQuestion = await makeQuestion(kind);
   asked++;
   updateScore();
 
@@ -581,7 +645,7 @@ function updateScore() {
 
 // ================= 12. Start =================
 
-loadSpecies('dog');
+await loadSpecies('dog');
 showView('lateral');
 resize();
 animate();
