@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <title>VetSpot</title>
-  <meta name="claude:search" content="A 3D study tool for veterinary anatomy spot tests. You rotate a placeholder scapula, tap its parts to read notes, and take quizzes on naming parts, species differences and muscle attachments. Dark 3D viewer on top, white notes or quiz panel below.">
+  <meta name="claude:search" content="A 3D study tool for veterinary anatomy spot tests. You pick a species and a bone (scapula or whole forelimb), rotate it, tap its parts to read notes, and take quizzes on naming parts, species differences and muscle attachments. Dark 3D viewer on top, white notes or quiz panel below.">
   <meta name="theme-color" content="#1f3a5f">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icons/icon-192.png">
@@ -16,7 +16,8 @@
       "imports": {
         "three": "./lib/three/three.module.js",
         "three/OrbitControls": "./lib/three/OrbitControls.js",
-        "three/GLTFLoader": "./lib/three/loaders/GLTFLoader.js"
+        "three/GLTFLoader": "./lib/three/loaders/GLTFLoader.js",
+        "three/BufferGeometryUtils": "./lib/three/utils/BufferGeometryUtils.js"
       }
     }
   </script>
@@ -30,7 +31,8 @@
     </div>
   </header>
 
-  <!-- Species buttons (filled in by app.js) -->
+  <!-- Bone and species buttons (filled in by app.js) -->
+  <nav id="bone-picker"></nav>
   <nav id="species-picker"></nav>
 
   <!-- The 3D bone is drawn inside this box -->

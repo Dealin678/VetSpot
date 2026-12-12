@@ -93,7 +93,8 @@ h1 {
   background: #ffa040;
 }
 
-/* Species buttons under the header */
+/* Bone buttons (Scapula / Whole forelimb) and species buttons under the header */
+#bone-picker,
 #species-picker {
   display: flex;
   gap: 6px;
@@ -102,6 +103,11 @@ h1 {
   background: #16304f;
 }
 
+#bone-picker {
+  padding-bottom: 0;
+}
+
+#bone-picker button,
 #species-picker button {
   flex-shrink: 0;
   background: transparent;
@@ -112,6 +118,7 @@ h1 {
   font-size: 0.9rem;
 }
 
+#bone-picker button.active,
 #species-picker button.active {
   background: #ffa040;
   border-color: #ffa040;

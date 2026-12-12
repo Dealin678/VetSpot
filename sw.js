@@ -2,7 +2,7 @@
 // When you change any file, increase the version number below so phones
 // download the new files.
 
-const CACHE_NAME = 'vetspot-v3';
+const CACHE_NAME = 'vetspot-v4';
 
 const FILES_TO_SAVE = [
   './',
@@ -10,6 +10,7 @@ const FILES_TO_SAVE = [
   './style.css',
   './app.js',
   './scapula-model.js',
+  './forelimb-model.js',
   './manifest.json',
   './data/thoracic-limb-notes.json',
   './lib/three/three.module.js',
@@ -19,6 +20,7 @@ const FILES_TO_SAVE = [
   './lib/three/utils/BufferGeometryUtils.js',
   './lib/three/utils/SkeletonUtils.js',
   './models/horse-scapula.glb',
+  './models/horse-forelimb.glb',
   './icons/icon-192.png',
   './icons/icon-512.png'
 ];
